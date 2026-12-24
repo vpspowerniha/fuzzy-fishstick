@@ -1,0 +1,29 @@
+
+name: 5 macOS Parallel Sleep Jobs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  macos:
+    name: macOS Runner ${{ matrix.runner }}
+    runs-on: macos-latest
+
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        runner: [1, 2, 3, 4, 5]
+
+    steps:
+      - name: Show runner
+        run: |
+          echo "Runner: ${{ matrix.runner }}"
+          sw_vers
+          uname -a
+
+      - name: Sleep for 300 seconds
+        run: sleep 300
+
+      - name: Completed
+        run: echo "Runner ${{ matrix.runner }} completed!"
